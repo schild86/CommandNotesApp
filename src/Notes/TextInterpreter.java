@@ -59,7 +59,7 @@ public class TextInterpreter {
             System.out.println("Titled");}
     }
 
-    public void scan(String[] a){
+    public void scan(){
         try(Scanner s = new Scanner(System.in)){
             Note currentNote = null;
             boolean stop = false;
@@ -88,6 +88,6 @@ public class TextInterpreter {
     }
 
     void main(String[] args){
-        scan(args);
+        scan();
     }
 }
