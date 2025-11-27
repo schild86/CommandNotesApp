@@ -6,13 +6,18 @@ import java.util.Scanner;
 
 public class TextInterpreter {
 
+    //creates a note file
     public Note create(String[] l){
+        //if less than 2 words entered can't create a file
         if (l.length<2){
             System.out.println("create requires a note name");
             return null;
         }
-        try{ String name = l[1]+".md";
-            Note n = new Note(name);
+
+        String name = l[1]+".md";
+        Note n = new Note(name);
+        //try needed in case creating a file throws an error
+        try{
             if(n.createNewFile()){
                 System.out.println("note creation complete");
             }else{
@@ -25,29 +30,34 @@ public class TextInterpreter {
         }
     }
 
+    //if note already exists then open here
     public Note open(String[] l){
         if(l.length<2){
             System.out.println("Select note to open");
             return null;
         }
         System.out.println("note opened");
+        //need to add more error handling here - e.g. if file doesn't exist
         return new Note(l[1]+".md");
     }
 
+    //I decided to make this add more content rather than replace content
     public void content(String[] l, Note currentNote){
+        //can't add content if don't have a note open
         if(currentNote==null){
             System.out.println("Select note");
+            //no content to add
         }else if (l.length<2){
             System.out.println("content needs text to enter");
         }else{
-            String[] content = Arrays.copyOfRange(l, 1, l.length) ;
+            //create array but ignore the word content
+            String[] content = Arrays.copyOfRange(l, 1, l.length);
             currentNote.addContent(content);
-            currentNote.updateFile();
             System.out.println("Content updated");
         }
     }
 
-
+    // add/change markdown title (I have decided the rule that there can only be 1 title)
     public void title(String[] l, Note currentNote){
         if(currentNote==null){
             System.out.println("Select note");
@@ -55,7 +65,6 @@ public class TextInterpreter {
             System.out.println("title needs text to enter");
         }else{String[] title = Arrays.copyOfRange(l, 1, l.length) ;
             currentNote.setTitle(title);
-            currentNote.updateFile();
             System.out.println("Titled");}
     }
 
@@ -68,7 +77,6 @@ public class TextInterpreter {
             Note n = new Note(l[1]+".md");
             if (n.exists()){
                 currentNote.linkNote(l[1]);
-                currentNote.updateFile();
                 System.out.println("Linked");
             }else{
                 System.out.println("note tried to link does not exist");
