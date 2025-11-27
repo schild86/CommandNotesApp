@@ -80,7 +80,7 @@ public class Note extends File {
     public void updateFile(){
         try{
             FileWriter w = new FileWriter(this.getName());
-            String wantToWrite = "#"+title+"\n"+content;
+            String wantToWrite = "# "+title+"\n"+content;
             w.write(wantToWrite);
             w.close();
         } catch (IOException e) {

@@ -63,7 +63,7 @@ public class TextInterpreter {
         try(Scanner s = new Scanner(System.in)){
             Note currentNote = null;
             boolean stop = false;
-            while (s.hasNextLine() && !stop){
+            while (!stop){
                 String[] currentLine = s.nextLine().split("\\s+");
                 switch(currentLine[0].toLowerCase()){
                     case "create":
