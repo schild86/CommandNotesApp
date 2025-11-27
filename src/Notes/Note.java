@@ -15,6 +15,7 @@ public class Note extends File {
         this.title = "";
         this.content = "";
 
+        //if the file already exists then read the current info from it
         if(this.exists()&& this.canRead()){
             try{
                 Scanner s = new Scanner(this);
@@ -29,12 +30,14 @@ public class Note extends File {
                 }
                 this.content=this.content.trim();
 
+                //can be improved to throw specific exception
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }
         }
     }
 
+    //all methods about title
     public String getTitle() {
         return title;
     }
@@ -49,10 +52,11 @@ public class Note extends File {
         this.updateFile();
     }
 
+    //all methods about content
     public String getContent() {
         return content;
     }
-
+    //set is to replace content, add is to append content
     public void setContent(String content) {
         this.content = content;
         this.updateFile();
@@ -63,9 +67,8 @@ public class Note extends File {
         this.updateFile();
     }
 
-
-
     public void addContent(String content){
+        //if currently no content just replace, else concatenate
         if (Objects.equals(this.content, "")){
             this.content = content;
         }else{
@@ -81,24 +84,26 @@ public class Note extends File {
             this.content = this.content+ "\n"+strCont;}
         this.updateFile();
     }
-
+    //use Markdown syntax to add a link to another note
+    public void linkNote(String name){
+        this.addContent("["+name+"](./"+ name+".md)");
+    }
+    //convert an entered array of strings to a single string
     public String arrToStr(String[] as) {
         return String.join(" ", as).trim();
     }
-
+    //update current note with most recent title and content
     public void updateFile(){
         try{
+            //chose file to write to (same as current file)
             FileWriter w = new FileWriter(this.getName());
+            //use # to establish title in Markdown
             String wantToWrite = "# "+title+"\n"+content;
             w.write(wantToWrite);
             w.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-    }
-
-    public void linkNote(String name){
-        this.addContent("["+name+"](./"+ name+".md)");
     }
 
 }

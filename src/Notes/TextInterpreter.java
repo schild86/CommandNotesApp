@@ -68,6 +68,7 @@ public class TextInterpreter {
             System.out.println("Titled");}
     }
 
+    //This adds a link to another file in the same folder
     public void link(String[] l, Note currentNote){
         if(currentNote==null){
             System.out.println("Select note");
@@ -75,21 +76,26 @@ public class TextInterpreter {
             System.out.println("link needs a note to link to");
         }else{
             Note n = new Note(l[1]+".md");
+            //Check if the note exists before adding the link
             if (n.exists()){
                 currentNote.linkNote(l[1]);
                 System.out.println("Linked");
             }else{
-                System.out.println("note tried to link does not exist");
+                System.out.println("note tried to link to does not exist");
             }
         }
     }
 
+    //Contains most of the program
     public void scan(){
+        //take input
         try(Scanner s = new Scanner(System.in)){
             Note currentNote = null;
+            //check if user wants to stop editing notes
             boolean stop = false;
             while (!stop){
                 String[] currentLine = s.nextLine().split("\\s+");
+                //check command word
                 switch(currentLine[0].toLowerCase()){
                     case "create":
                         currentNote = create(currentLine);
