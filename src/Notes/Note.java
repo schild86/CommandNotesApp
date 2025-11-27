@@ -43,6 +43,10 @@ public class Note extends File {
         this.title = title;
     }
 
+    public void setTitle(String[] title){
+        this.title=arrToStr(title);
+    }
+
     public String getContent() {
         return content;
     }
@@ -51,13 +55,12 @@ public class Note extends File {
         this.content = content;
     }
 
-    public String arrToStr(String[] as) {
-        return String.join(" ", as).trim();
-    }
-
     public void setContent(String[] content){
         this.content=arrToStr(content);
     }
+
+
+
     public void addContent(String content){
         if (Objects.equals(this.content, "")){
             this.content = content;
@@ -73,8 +76,8 @@ public class Note extends File {
             this.content = this.content+ "\n"+strCont;}
     }
 
-    public void setTitle(String[] title){
-        this.title=arrToStr(title);
+    public String arrToStr(String[] as) {
+        return String.join(" ", as).trim();
     }
 
     public void updateFile(){
@@ -87,4 +90,9 @@ public class Note extends File {
             throw new RuntimeException(e);
         }
     }
+
+    public void linkNote(String name){
+        this.addContent("["+name+"](./"+ name+".md)");
+    }
+
 }

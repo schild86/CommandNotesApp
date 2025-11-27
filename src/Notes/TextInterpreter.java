@@ -59,6 +59,23 @@ public class TextInterpreter {
             System.out.println("Titled");}
     }
 
+    public void link(String[] l, Note currentNote){
+        if(currentNote==null){
+            System.out.println("Select note");
+        }else if (l.length<2){
+            System.out.println("link needs a note to link to");
+        }else{
+            Note n = new Note(l[1]+".md");
+            if (n.exists()){
+                currentNote.linkNote(l[1]);
+                currentNote.updateFile();
+                System.out.println("Linked");
+            }else{
+                System.out.println("note tried to link does not exist");
+            }
+        }
+    }
+
     public void scan(){
         try(Scanner s = new Scanner(System.in)){
             Note currentNote = null;
@@ -77,6 +94,9 @@ public class TextInterpreter {
                         break;
                     case "open":
                         currentNote = open(currentLine);
+                        break;
+                    case "link":
+                        link(currentLine, currentNote);
                         break;
                     case "stop": stop = true;
                         break;
